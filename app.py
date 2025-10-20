@@ -72,17 +72,13 @@ criteria = {
 # Streamlit UI
 def main():
     st.title("UPSIT Smell Classification Calculator")
-    birthdate = st.text_input("Enter Birthdate (MM-DD-YYYY)")
+    age = st.number_input("Enter Age", min_value=5, max_value=100, value=25, step=1)
     gender = st.selectbox("Select Gender", ["M", "F"])
     score = st.slider("Select Score", 0, 40, 20)
-    
+
     if st.button("Calculate"):
-        age = calculate_age(birthdate)
-        if age is None:
-            st.error("Invalid date format. Please enter MM-DD-YYYY.")
-        else:
-            label = get_label(age, score, gender, criteria)
-            st.success(f"Age: {age}, Gender: {gender}, Score: {score}, Result: {label}")
+        label = get_label(age, score, gender, criteria)
+        st.success(f"Age: {age}, Gender: {gender}, Score: {score}, Result: {label}")
 
 if __name__ == "__main__":
     main()
