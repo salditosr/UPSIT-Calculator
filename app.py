@@ -74,7 +74,7 @@ def main():
     st.title("UPSIT Smell Classification Calculator")
     age = st.number_input("Enter Age", min_value=5, max_value=100, value=25, step=1)
     gender = st.selectbox("Select Gender", ["M", "F"])
-    score = st.slider("Select Score", 0, 40, 20)
+    score = st.number_input("Enter Score", min_value=0, max_value=40, value=20, step=1)
 
     if st.button("Calculate"):
         label = get_label(age, score, gender, criteria)
